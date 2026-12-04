@@ -1,0 +1,136 @@
+#!/usr/bin/env bash
+#MISE description="Share a macOS Git checkout with a local group"
+#USAGE arg "<checkout>" help="Absolute path to the checkout root"
+#USAGE arg "<group>" help="Dedicated macOS group (created if missing)"
+#USAGE example "mise run git:share <checkout> <group>" header="Share a checkout with a local group"
+#USAGE example "sudo dseditgroup -o edit -a <user> -t user <group>" header="Add a user to a group"
+#USAGE example "sudo dseditgroup -o create -n . <group>" header="Create an empty local group"
+#USAGE example "sudo dseditgroup -o delete -n . <group>" header="Delete a local group"
+#USAGE example "sudo dseditgroup -o read -n . <group>" header="Inspect a local group and its membership"
+#USAGE example "dscl . -list /Groups" header="List all local groups"
+
+collect_worktree_paths() {
+    local path
+    paths=(.)
+    git -C "$repo" ls-files -z > "$manifest"
+
+    while IFS= read -r -d '' path; do
+        path="./$path"
+        if [[ -L "$path" || ( -e "$path" && ! -f "$path" ) ]]; then
+            printf 'Stop: expected a regular tracked file: %s\n' "$path" >&2
+            return 1
+        fi
+        if [[ -f "$path" ]]; then
+            if [[ $(/usr/bin/stat -f '%l' "$path") != 1 ]]; then
+                printf 'Stop: hard-linked tracked file: %s\n' "$path" >&2
+                return 1
+            fi
+            paths+=("$path")
+        fi
+
+        while [[ ${path%/*} != . ]]; do
+            path="${path%/*}"
+            if [[ -L "$path" || ( -e "$path" && ! -d "$path" ) ]]; then
+                printf 'Stop: expected a working-tree directory: %s\n' "$path" >&2
+                return 1
+            fi
+            if [[ -d "$path" ]]; then
+                paths+=("$path")
+            fi
+        done
+    done < "$manifest"
+}
+
+share_git_metadata() (
+    cd -- "$git_dir"
+    sudo /usr/bin/chgrp -hRx "$usage_group" .
+    sudo /usr/bin/find -x . -type d -exec /bin/chmod -h g+rwx {} +
+    sudo /usr/bin/find -x . -type f -path './objects/*' -exec /bin/chmod -h g+r {} +
+    sudo /usr/bin/find -x . -type f ! -path './objects/*' -exec /bin/chmod -h g+rwX {} +
+    umask 007
+    git -C "$repo" config --local core.sharedRepository group
+)
+
+share_worktree() (
+    cd -- "$repo"
+    printf '%s\0' "${paths[@]}" | LC_ALL=C /usr/bin/sort -zu > "$manifest"
+    /usr/bin/xargs -0 sudo /usr/bin/chgrp -h "$usage_group" < "$manifest"
+    /usr/bin/xargs -0 sudo /bin/chmod -h g+rwX < "$manifest"
+)
+
+
+main() (
+    set -euo pipefail
+
+    if [[ $(uname -s) != Darwin ]]; then
+        printf 'git:share is macOS-only.\n' >&2
+        return 1
+    fi
+
+    if [[ "$usage_checkout" != /* ]]; then
+        printf 'Pass the absolute path to the checkout root.\n' >&2
+        return 1
+    fi
+
+    repo="$(cd -P -- "$usage_checkout" && pwd -P)"
+    if [[ ! -d "$repo/.git" || -L "$repo/.git" ]]; then
+        printf 'Expected a checkout with its own .git directory: %s\n' "$repo" >&2
+        return 1
+    fi
+
+    if [[ ! -O "$repo" || $EUID == 0 ]]; then
+        printf 'Run this as the checkout owner, not with sudo.\n' >&2
+        return 1
+    fi
+
+    root="$(git -C "$repo" rev-parse --show-toplevel)"
+    git_dir="$(git -C "$repo" rev-parse --absolute-git-dir)"
+    if [[ "$root" != "$repo" || "$git_dir" != "$repo/.git" ]]; then
+        printf 'Git resolved to a different checkout or .git directory.\n' >&2
+        return 1
+    fi
+
+    case "$usage_group" in
+        ''|[0-9-]*|*[!a-zA-Z0-9_-]*|wheel|staff|admin|everyone)
+            printf 'Pass a dedicated macOS group for this checkout.\n' >&2
+            return 1
+            ;;
+    esac
+
+    groups="$(/usr/bin/dscl . -list /Groups)"
+    create_group=false
+    if ! /usr/bin/grep -Fxq -- "$usage_group" <<< "$groups"; then
+        create_group=true
+    fi
+
+    blocked="$(cd -- "$git_dir" && /usr/bin/find -x . \( -type l -o -type f -links +1 -o -name '*.lock' \) -print)"
+    if [[ -n "$blocked" ]]; then
+        printf 'Stop: Git links or lock files need review:\n%s\n' "$blocked" >&2
+        return 1
+    fi
+
+    cd -- "$repo"
+    manifest="$(mktemp -t git-share)"
+    trap 'rm -f -- "$manifest"' EXIT
+    collect_worktree_paths
+
+    if [[ "$create_group" == true ]]; then
+        printf 'Will create the empty local group %s.\n' "$usage_group"
+    fi
+
+    printf 'Share .git, tracked files, and their directories in %s with %s? [y/N] ' \
+        "$repo" "$usage_group"
+
+    if ! read -r answer || [[ "$answer" != [yY] ]]; then
+        return 0
+    fi
+
+    if [[ "$create_group" == true ]]; then
+        sudo /usr/sbin/dseditgroup -o create -n . "$usage_group"
+    fi
+
+    share_git_metadata
+    share_worktree
+)
+
+main

@@ -21,7 +21,7 @@ shiv = "https://github.com/KnickKnackLabs/vfox-shiv"
 gh = "2.101.0"
 gum = "2.0.1"
 jq = "1.8.2"
-usage = "6.10.0"
+usage = { version = "7.5.0", workflow = "publish-cli.yml" }
 yq = "4.53.6"
 
 # Shared KKL packages
