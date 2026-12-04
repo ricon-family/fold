@@ -9,53 +9,18 @@
 #USAGE example "sudo dseditgroup -o read -n . <group>" header="Inspect a local group and its membership"
 #USAGE example "dscl . -list /Groups" header="List all local groups"
 
-collect_worktree_paths() {
-    local path
-    paths=(.)
-    git -C "$repo" ls-files -z > "$manifest"
+share_checkout() (
+    cd -- "$repo"
+    file_acl="group:$usage_group allow read,write,append"
+    dir_acl="group:$usage_group allow list,search,add_file,add_subdirectory,delete_child,directory_inherit"
 
-    while IFS= read -r -d '' path; do
-        path="./$path"
-        if [[ -L "$path" || ( -e "$path" && ! -f "$path" ) ]]; then
-            printf 'Stop: expected a regular tracked file: %s\n' "$path" >&2
-            return 1
-        fi
-        if [[ -f "$path" ]]; then
-            if [[ $(/usr/bin/stat -f '%l' "$path") != 1 ]]; then
-                printf 'Stop: hard-linked tracked file: %s\n' "$path" >&2
-                return 1
-            fi
-            paths+=("$path")
-        fi
-
-        while [[ ${path%/*} != . ]]; do
-            path="${path%/*}"
-            if [[ -L "$path" || ( -e "$path" && ! -d "$path" ) ]]; then
-                printf 'Stop: expected a working-tree directory: %s\n' "$path" >&2
-                return 1
-            fi
-            if [[ -d "$path" ]]; then
-                paths+=("$path")
-            fi
-        done
-    done < "$manifest"
-}
-
-share_git_metadata() (
-    cd -- "$git_dir"
     sudo /usr/bin/chgrp -hRx "$usage_group" .
-    sudo /usr/bin/find -x . -type d -exec /bin/chmod -h g+rwx {} +
-    sudo /usr/bin/find -x . -type f -path './objects/*' -exec /bin/chmod -h g+r {} +
-    sudo /usr/bin/find -x . -type f ! -path './objects/*' -exec /bin/chmod -h g+rwX {} +
+    sudo /usr/bin/find -x . -type d -exec /bin/chmod -h +a "$dir_acl" {} +
+    sudo /usr/bin/find -x . -type d -exec /bin/chmod -h +a "$file_acl,file_inherit,directory_inherit" {} +
+    sudo /usr/bin/find -x . -type f -exec /bin/chmod -h +a "$file_acl" {} +
+
     umask 007
     git -C "$repo" config --local core.sharedRepository group
-)
-
-share_worktree() (
-    cd -- "$repo"
-    printf '%s\0' "${paths[@]}" | LC_ALL=C /usr/bin/sort -zu > "$manifest"
-    /usr/bin/xargs -0 sudo /usr/bin/chgrp -h "$usage_group" < "$manifest"
-    /usr/bin/xargs -0 sudo /bin/chmod -h g+rwX < "$manifest"
 )
 
 
@@ -91,7 +56,7 @@ main() (
     fi
 
     case "$usage_group" in
-        ''|[0-9-]*|*[!a-zA-Z0-9_-]*|wheel|staff|admin|everyone)
+        ''|[0-9.-]*|*[!a-zA-Z0-9_.-]*|wheel|staff|admin|everyone|com.apple.*)
             printf 'Pass a dedicated macOS group for this checkout.\n' >&2
             return 1
             ;;
@@ -103,22 +68,21 @@ main() (
         create_group=true
     fi
 
-    blocked="$(cd -- "$git_dir" && /usr/bin/find -x . \( -type l -o -type f -links +1 -o -name '*.lock' \) -print)"
+    cd -- "$repo"
+
+    blocked="$(/usr/bin/find -x . \
+        \( -type f -links +1 -o \( -path './.git/*' \( -type l -o -name '*.lock' \) \) \) -print)"
+
     if [[ -n "$blocked" ]]; then
-        printf 'Stop: Git links or lock files need review:\n%s\n' "$blocked" >&2
+        printf 'Stop: hard links, Git symlinks, or Git lock files need review:\n%s\n' "$blocked" >&2
         return 1
     fi
-
-    cd -- "$repo"
-    manifest="$(mktemp -t git-share)"
-    trap 'rm -f -- "$manifest"' EXIT
-    collect_worktree_paths
 
     if [[ "$create_group" == true ]]; then
         printf 'Will create the empty local group %s.\n' "$usage_group"
     fi
 
-    printf 'Share .git, tracked files, and their directories in %s with %s? [y/N] ' \
+    printf 'Share all of %s (including .git and ignored files) with %s? [y/N] ' \
         "$repo" "$usage_group"
 
     if ! read -r answer || [[ "$answer" != [yY] ]]; then
@@ -129,8 +93,7 @@ main() (
         sudo /usr/sbin/dseditgroup -o create -n . "$usage_group"
     fi
 
-    share_git_metadata
-    share_worktree
+    share_checkout
 )
 
 main
