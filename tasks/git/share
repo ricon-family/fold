@@ -11,7 +11,7 @@
 
 share_checkout() (
     cd -- "$repo"
-    file_acl="group:$usage_group allow read,write,append,writeattr"
+    file_acl="group:$usage_group allow read,write,append,writeattr,writeextattr"
     dir_acl="group:$usage_group allow list,search,add_file,add_subdirectory,delete_child,directory_inherit"
 
     sudo /usr/bin/chgrp -hRx "$usage_group" .
