@@ -32,12 +32,12 @@ setup() {
   create_git_repo "$TWO"
   create_git_repo "$ENC"
 
-  mkdir -p "$ONE/.mise/tasks/agent" "$ONE/notes" "$ONE/.modules" "$ONE/.git/hooks"
-  cat > "$ONE/.mise/tasks/agent/prepare" <<'BASH'
+  mkdir -p "$ONE/tasks/agent" "$ONE/notes" "$ONE/.modules" "$ONE/.git/hooks"
+  cat > "$ONE/tasks/agent/prepare" <<'BASH'
 #!/usr/bin/env bash
 set -euo pipefail
 BASH
-  chmod +x "$ONE/.mise/tasks/agent/prepare"
+  chmod +x "$ONE/tasks/agent/prepare"
   touch "$ONE/notes/.manifest"
   touch "$ONE/.modules/config"
   cat > "$ONE/.modules/manifest" <<'EOF'
@@ -84,7 +84,7 @@ teardown() {
 @test "homes:campaign:status appends inline check columns" {
   run fold_task homes:campaign:status \
     --work-dir "$STATE_DIR" \
-    --check 'Prepare=if [ -x .mise/tasks/agent/prepare ]; then printf yes; else printf missing; fi'
+    --check 'Prepare=if [ -x tasks/agent/prepare ]; then printf yes; else printf missing; fi'
 
   [ "$status" -eq 0 ]
   [[ "$output" == *$'Repo\tClone\tBranch\tDirty\tPrepare'* ]]

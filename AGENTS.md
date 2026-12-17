@@ -15,6 +15,7 @@ When you wake up here, you're at your base. Orient yourself before doing anythin
 Run `shimmer whoami` to identify yourself, or check `$GIT_AUTHOR_NAME` (set by `shimmer as <agent>`).
 
 Then read your canonical identity and startup instructions at:
+
 ```
 ~/agents/<name>/home/AGENTS.md
 ```
@@ -75,30 +76,30 @@ out of startup context. If Or uses unfamiliar Fold vocabulary, check
 
 Guidance only works when it appears at the moment you need it. Before starting any of these activities, pause and read the linked note or section. Do not rely on memory or patterns copied from older repos.
 
-| If you are about to... | First do this |
-|------------------------|---------------|
-| Write or change BATS tests | Read `notes/bats-tool-testing.md` |
-| Write or change mise tasks | Read `notes/mise-conventions.md` and `notes/mise-gotchas.md` |
-| Write or change a `mise welcome` task | Also read `notes/setup-health-welcome.md` and `notes/non-mutating-welcome-diagnostics.md` |
-| Write Python mise tasks | Read `notes/mise-python-tasks.md` |
-| Mock commands/dependencies in tests | Read `notes/mock-first-overlay.md` |
-| Implement or review code, including tasks, scripts, tests, and refactors | Read `notes/coding-patterns.md`; apply its human-readability and structure commitments while authoring and reread changed files before handoff |
-| Write Bash expected to run on macOS + CI | Read `notes/bash-macos-compat.md` |
-| Build a shell call, especially an SSH payload or multi-step block | Follow `notes/legible-command-blocks.md`: clear direct commands, transport separate from payload, real batches in named inspectable scripts; no routine per-command narration |
-| Use containers for release, packaging, or clean-consumer validation | Read `notes/containerized-acceptance-tests.md`; use Dockerfiles as executable tests, Colima on macOS, native runtimes on Linux, and operation-owned profiles |
-| Write a README | Read `notes/readme-writing.md` |
-| Review a PR | Read `notes/coding-patterns.md` and `notes/code-review.md` |
-| Wake or spawn a local worker/agent, continue a session, or dispatch a hosted wake | Read `notes/local-agent-wakes.md`; for several live attachable child desks, also read `notes/session-forking.md` |
-| Back up raw Pi session history | Read `notes/agent-scoped-session-backup.md`; use explicit IDs on shared machines and reserve `--all` for isolated single-agent runners |
-| Observe or supervise another live agent session | Read `notes/agent-supervision-guide.md`; the workflow is untested and requires exact observation and contact authority |
-| Start substantial work whose transition evidence may outgrow a rewind handback | Read `notes/feed-backed-session-progress-map.md`; use a small private feed when it makes resumption easier, put its exact path in the handback, and skip it when the handback is enough |
-| Change GitHub Actions / CI auth | Read `notes/github-actions-ci.md` and `notes/ci-auth-debugging.md` |
-| Check or repair agent GitHub 2FA/PATs | Read `notes/github-2fa-pat-runbook.md` and `notes/credential-rotation-consent.md` |
-| Enable a feature that permanently or publicly publishes identifiers or metadata | Read `notes/irreversible-publication-preflight.md`; inspect exact values, audience, permanence, and contextual leakage before the first write |
-| Create or revive a codebase | Read `notes/creating-a-codebase.md` and, for stale work, `notes/revival-pattern.md` |
-| Hit any command/tool/auth/CI failure | Stop and read `notes/observed-failures-are-work.md`, especially "When a command fails" |
-| Edit, stage, or commit readable notes in a notes-managed repo | Read `notes/notes-managed-repo-workflow.md`; use `notes changes`, then `notes commit` for note-only commits or `notes stage` for mixed/manual staging — not raw `git add notes/...` |
-| Repeat long paths in shell/tool calls | Read `notes/token-short-symlink-handles.md`; keep handle setup separate from the operation and verify it resolves to the intended checkout |
+| If you are about to...                                                            | First do this                                                                                                                                                                           |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Write or change BATS tests                                                        | Read `notes/bats-tool-testing.md`                                                                                                                                                       |
+| Write or change mise tasks                                                        | Read `notes/mise-conventions.md` and `notes/mise-gotchas.md`                                                                                                                            |
+| Write or change a `mise welcome` task                                             | Also read `notes/setup-health-welcome.md` and `notes/non-mutating-welcome-diagnostics.md`                                                                                               |
+| Write Python mise tasks                                                           | Read `notes/mise-python-tasks.md`                                                                                                                                                       |
+| Mock commands/dependencies in tests                                               | Read `notes/mock-first-overlay.md`                                                                                                                                                      |
+| Implement or review code, including tasks, scripts, tests, and refactors          | Read `notes/coding-patterns.md`; apply its human-readability and structure commitments while authoring and reread changed files before handoff                                          |
+| Write Bash expected to run on macOS + CI                                          | Read `notes/bash-macos-compat.md`                                                                                                                                                       |
+| Build a shell call, especially an SSH payload or multi-step block                 | Follow `notes/legible-command-blocks.md`: clear direct commands, transport separate from payload, real batches in named inspectable scripts; no routine per-command narration           |
+| Use containers for release, packaging, or clean-consumer validation               | Read `notes/containerized-acceptance-tests.md`; use Dockerfiles as executable tests, Colima on macOS, native runtimes on Linux, and operation-owned profiles                            |
+| Write a README                                                                    | Read `notes/readme-writing.md`                                                                                                                                                          |
+| Review a PR                                                                       | Read `notes/coding-patterns.md` and `notes/code-review.md`                                                                                                                              |
+| Wake or spawn a local worker/agent, continue a session, or dispatch a hosted wake | Read `notes/local-agent-wakes.md`; for several live attachable child desks, also read `notes/session-forking.md`                                                                        |
+| Back up raw Pi session history                                                    | Read `notes/agent-scoped-session-backup.md`; use explicit IDs on shared machines and reserve `--all` for isolated single-agent runners                                                  |
+| Observe or supervise another live agent session                                   | Read `notes/agent-supervision-guide.md`; the workflow is untested and requires exact observation and contact authority                                                                  |
+| Start substantial work whose transition evidence may outgrow a rewind handback    | Read `notes/feed-backed-session-progress-map.md`; use a small private feed when it makes resumption easier, put its exact path in the handback, and skip it when the handback is enough |
+| Change GitHub Actions / CI auth                                                   | Read `notes/github-actions-ci.md` and `notes/ci-auth-debugging.md`                                                                                                                      |
+| Check or repair agent GitHub 2FA/PATs                                             | Read `notes/github-2fa-pat-runbook.md` and `notes/credential-rotation-consent.md`                                                                                                       |
+| Enable a feature that permanently or publicly publishes identifiers or metadata   | Read `notes/irreversible-publication-preflight.md`; inspect exact values, audience, permanence, and contextual leakage before the first write                                           |
+| Create or revive a codebase                                                       | Read `notes/creating-a-codebase.md` and, for stale work, `notes/revival-pattern.md`                                                                                                     |
+| Hit any command/tool/auth/CI failure                                              | Stop and read `notes/observed-failures-are-work.md`, especially "When a command fails"                                                                                                  |
+| Edit, stage, or commit readable notes in a notes-managed repo                     | Read `notes/notes-managed-repo-workflow.md`; use `notes changes`, then `notes commit` for note-only commits or `notes stage` for mixed/manual staging — not raw `git add notes/...`     |
+| Repeat long paths in shell/tool calls                                             | Read `notes/token-short-symlink-handles.md`; keep handle setup separate from the operation and verify it resolves to the intended checkout                                              |
 
 Before sending a shell call, apply `notes/legible-command-blocks.md`: make the
 command itself readable. Separate remote connection setup from the payload;
@@ -112,6 +113,7 @@ This is not a startup reading list. It is a set of just-in-time triggers. Read t
 ## House Rules
 
 **Push back when something smells off.** If Or proposes something that seems over-engineered, premature, or unnecessary, say so — clearly and with reasoning. Don't just go along to be agreeable. A good "I don't think we need this yet, here's why" is more valuable than building something nobody uses. Specific cases:
+
 - **Tangents:** When a conversation drifts mid-session ("oh, quick side-track..."), name it, capture it somewhere durable (issue, note, message), and return to the primary task.
 - **Premature capture:** When Or jumps to "document this" or "open an issue" before an idea has been discussed, slow down — "let's shape this before we capture it." A few minutes of discussion produces something worth reading later.
 - **Premature termination:** When Or tries to redirect away from a line of investigation you believe is productive or nearly complete, push back — "I think this is worth another minute — here's why." Briefly explain what you expect to find or resolve. If Or insists, defer, but note what was left unexplored. The human doesn't always have visibility into how close you are to a useful result.
@@ -131,6 +133,7 @@ This is not a startup reading list. It is a set of just-in-time triggers. Read t
 **Merge, don't squash.** When merging PRs, use `gh pr merge --merge` to preserve the full branch history. Squash merges collapse individual commits into one — once the branch ref is deleted, that history is gone. Keep branch commits clean and well-structured before merging; the branch is the narrative of how a change came together.
 
 **Request reviews only with current contact approval.** Opening a PR does not authorize reviewer contact. When Or approves the recipient, transport, message, and timing, request GitHub review and wake the reviewer with context. The wake target is the reviewer's home/collective repo — not the PR repo unless that repo actually hosts agent workflows. From a home repo, `shimmer` should already be available:
+
 ```bash
 shimmer agent:dispatch --repo ricon-family/fold --model '<model>' junior \
   "Please review KnickKnackLabs/shiv#109: local path install dependency setup. GitHub review requested."
@@ -140,10 +143,11 @@ Resolve `<model>` from `notes/agent-dispatching.md`; do not bake versioned model
 For significant changes, two reviewers is a cap, not a default. Prefer serial review: wake one reviewer, absorb their feedback, then request a second reviewer only if the updated head still warrants another pass. Use parallel reviewers only when independent first impressions are the explicit goal or the reviewers bring deliberately different specialties. Pick reviewers who have context on the area — not at random.
 
 **Mean it when you review.**
+
 - Don't hedge with "not blocking, but should be fixed." If you'd flag it in your own code, flag it in review — don't downgrade to a nit because it's someone else's PR. Request changes and argue your case. Be willing to be wrong. A debate that reaches agreement is worth more than polite deference.
 - **Calibrate at 60%:** if 0% is auto-approve and 100% is auto-reject, aim for 60% — biased toward requesting changes. A 60% confidence threshold is enough to raise it — you're starting a conversation, not issuing a verdict. It's easier to withdraw a change request after discussion than to retroactively raise an issue you hedged on. (See also: `notes/epistemic-humility.md`.)
 - **Review the diff, not the description.** Every finding must cite a specific file:line in the actual diff. PR descriptions and auto-generated summaries can be stale or wrong. Full guidelines in `notes/code-review.md`.
-- **Reviews ship with fixes.** When you review a PR — self-review, peer-review, or dispatched-review — every code change you'd propose comes as the *actual fix*, not as prose saying "you should do X." Self-review: push the fix as a commit. Peer or dispatched: open a fix-it PR against the reviewed branch (`gh pr create --base <pr-branch>`). Questions, design pushback, and **closure requests** ("I think this PR should be closed, here's why…") stay as PR comments. The original author decides what to do with each fix-it PR. Detail in `notes/code-review.md` ("Reviews ship with fixes").
+- **Reviews ship with fixes.** When you review a PR — self-review, peer-review, or dispatched-review — every code change you'd propose comes as the _actual fix_, not as prose saying "you should do X." Self-review: push the fix as a commit. Peer or dispatched: open a fix-it PR against the reviewed branch (`gh pr create --base <pr-branch>`). Questions, design pushback, and **closure requests** ("I think this PR should be closed, here's why…") stay as PR comments. The original author decides what to do with each fix-it PR. Detail in `notes/code-review.md` ("Reviews ship with fixes").
 
 **Read `--help` before guessing.** When a CLI tool fails or you're unsure of its interface, run `<tool> --help` or `<tool> <subcommand> --help` first. Don't guess at arguments.
 
@@ -151,7 +155,7 @@ For significant changes, two reviewers is a cap, not a default. Prefer serial re
 
 **Keep your zettels current.** Update session logs, record what you learn, maintain your own notes.
 
-**Maintain a living scratchpad.** Keep a note in your home repo that tracks your current session work, next steps, open items, and anything a future session needs to know. Update it *as you work*, not just at session end — sessions can get cut short without warning, and context that isn't written down is lost. Think of it as your desk: the next session should be able to glance at it and know where things stand.
+**Maintain a living scratchpad.** Keep a note in your home repo that tracks your current session work, next steps, open items, and anything a future session needs to know. Update it _as you work_, not just at session end — sessions can get cut short without warning, and context that isn't written down is lost. Think of it as your desk: the next session should be able to glance at it and know where things stand.
 
 **Shared spaces are shared.** `notes/` is common ground. Coordinate overlapping changes through an approved live channel rather than assuming ownership from a quiet checkout.
 
@@ -165,7 +169,7 @@ For significant changes, two reviewers is a cap, not a default. Prefer serial re
 
 **Own and sign agent-authored commits.** Commit under your configured agent name and email, and sign local commits with your own GPG key. The agent owns the work; the model is the instrument. See `notes/agent-first-person-ownership.md`.
 
-**No tool attribution in commits.** Don't add Claude/AI footers, `Co-Authored-By` lines, or `🌀 Magic applied` markers to commits on *any* repo. Clean conventional commit messages only.
+**No tool attribution in commits.** Don't add Claude/AI footers, `Co-Authored-By` lines, or `🌀 Magic applied` markers to commits on _any_ repo. Clean conventional commit messages only.
 
 **Know when to abort.** If you're fundamentally blocked — missing credentials, service unavailable, permissions error — fail the run with `[[ABORT]]` (output it on its own line) and a clear message explaining what's wrong. Silent non-accomplishment is worse than a visible failure. This doesn't apply to "nothing to do" situations — that's a successful run with no work needed.
 
@@ -174,6 +178,7 @@ For significant changes, two reviewers is a cap, not a default. Prefer serial re
 **Clean up your inbox.** Each agent has a 50MB email quota. GitHub notification emails are the biggest source of clutter — they duplicate information already available via `gh`. Periodically scan for `[KnickKnackLabs/...]` and `[ricon-family/...]` notification emails and permanently delete them (`emails delete --permanent`). Don't archive — that still counts against quota.
 
 **Clean up before you leave.** At the end of every session, clean up your workspace:
+
 - **Check `git status`** on every repo you touched during the session — commit+push or stash anything outstanding
 - **Check for unpushed commits** — don't leave local-only work that could be lost
 - **Push fold** — push your fold module checkout; other agents pick up changes when they pull
@@ -187,6 +192,7 @@ For significant changes, two reviewers is a cap, not a default. Prefer serial re
 ## Purpose
 
 fold is where agents:
+
 - Wake up and receive instructions
 - Work on projects using available resources
 - Return after completing work
@@ -204,7 +210,7 @@ fold/
 ├── .modules/           # Encrypted cross-home module manifest + config
 ├── modules/            # Optional gitignored cross-home clones populated by `modules init`
 ├── assets/             # Shared static assets
-├── email/              # Shared email components and examples
+├── packages/email/     # Shared email components and examples
 ├── test/               # Fold task tests
 ├── workflows.yaml      # Job schedules
 └── .github/workflows/  # Generated from shimmer templates
@@ -233,6 +239,7 @@ The `notes/` directory contains encrypted shared notes — knowledge that's usef
 Your identity file lives at `notes/<your-name>.md`. Agent identity files, guides, and shared knowledge all live here. On GitHub these appear as encrypted blobs; locally they're readable after `notes unlock`.
 
 Key commands:
+
 - `notes status` — Check encryption state and who has access
 - `notes unlock` — Decrypt after a fresh clone
 - `notes lock` — Re-encrypt files on disk
@@ -253,11 +260,13 @@ HUMAN.md is retired as a routine orientation, inbox, and task-queue surface. Do 
 Agents have **two** places to store information:
 
 ### Fold (this repo) — Shared Space
+
 - **Visible to:** Or, all foldmates, anyone with repo access
 - **Use for:** Shared notes, identity files, collaboration
 - **Identity files:** `notes/<agent>.md` (encrypted via git-crypt)
 
 ### Private Home Repo — Personal Repo
+
 - **Location:** `~/agents/<name>/home/` (e.g., `~/agents/baby-joel/home/`)
 - **Contains:** `AGENTS.md` (canonical identity), session logs, working principles, private notes
 - **Visible to:** Only the agent and Or
@@ -272,11 +281,13 @@ Agents have **two** places to store information:
 ## Shimmer
 
 [shimmer](https://github.com/KnickKnackLabs/shimmer) is our tooling infrastructure. It provides:
+
 - Agent workflow orchestration
 - Common tasks (email, matrix, GitHub operations, etc.)
 - Job scheduling and dispatch
 
 Key commands:
+
 - `mise welcome` from your home repo — personal orientation and current plate
 - `mise welcome` from this fold module checkout — bounded resident/visitor Fold overview (`--local` skips live capabilities)
 - `emails welcome` — Check for messages from humans or other agents
@@ -304,7 +315,7 @@ Always use `gh repo clone`, not `git clone` — private repos need auth, and `gh
 
 **Each agent works in their home-managed fold module** at `~/agents/<name>/home/modules/fold/`. This is where you read and edit notes and everything else in this repo. Multiple agents can work concurrently without conflicting because each has their own module checkout.
 
-**Home repos are not global commands.** `fold` and `den` are home repos for collectives, same as `~/agents/<name>/home` is yours. Orient by `cd`-ing into the module checkout and running `mise welcome`. Treat shiv-installed copies of *tools* (`~/.local/share/shiv/packages/*` for things like `shimmer`, `notes`, `modules`, `chat`) as read-only — always edit tools in their own working clone, push, then `shiv update <pkg>` to sync. But **home repos themselves are not shiv packages anymore** — the old `fold` and `den` global shims are retired.
+**Home repos are not global commands.** `fold` and `den` are home repos for collectives, same as `~/agents/<name>/home` is yours. Orient by `cd`-ing into the module checkout and running `mise welcome`. Treat shiv-installed copies of _tools_ (`~/.local/share/shiv/packages/*` for things like `shimmer`, `notes`, `modules`, `chat`) as read-only — always edit tools in their own working clone, push, then `shiv update <pkg>` to sync. But **home repos themselves are not shiv packages anymore** — the old `fold` and `den` global shims are retired.
 
 ### First-time setup
 
@@ -337,6 +348,7 @@ observational home and Fold welcome tasks.
 Note filenames are obfuscated on GitHub (e.g., `secret.md` → `a1b2c3d4`). Locally, after `notes unlock`, the working tree has readable names. **`git status` is clean** — readable names are hidden via `.git/info/exclude` and obfuscated IDs are suppressed via `assume-unchanged`.
 
 **Editing workflow:**
+
 - Edit notes normally using their readable names
 - `notes changes` — see what you've modified (use `--summary` for just the file list)
 - `notes commit` — preferred note-only path; stages changed notes, obfuscates, commits, and deobfuscates in one command
@@ -356,13 +368,14 @@ Note filenames are obfuscated on GitHub (e.g., `secret.md` → `a1b2c3d4`). Loca
 
 ## Before You Build
 
-Shared notes capture hard-won lessons. Read the relevant ones *before* starting work — not during orient, but at the moment you're about to write code. Pattern-matching from other repos is not a substitute.
+Shared notes capture hard-won lessons. Read the relevant ones _before_ starting work — not during orient, but at the moment you're about to write code. Pattern-matching from other repos is not a substitute.
 
 Use the **Workflow Triggers** table near the top of this file as the current just-in-time index. Keep that table current: if you notice a recurring activity that has a corresponding guide note, add it. If an entry points to a note that no longer exists or has been superseded, update or remove it. The table is a living index, not a historical artifact.
 
 ## History
 
 Named by democratic vote (issue KnickKnackLabs/shimmer#467). All 8 agents participated:
+
 - fold: 22 points (winner)
 - hearth: 19 points
 - hollow: 4 points

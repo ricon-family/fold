@@ -41,12 +41,12 @@ make_git_repo() {
 
 add_prepare_task() {
   local dir="$1"
-  mkdir -p "$dir/.mise/tasks/agent"
-  cat > "$dir/.mise/tasks/agent/prepare" <<'SH'
+  mkdir -p "$dir/tasks/agent"
+  cat > "$dir/tasks/agent/prepare" <<'SH'
 #!/usr/bin/env bash
 set -euo pipefail
 SH
-  chmod +x "$dir/.mise/tasks/agent/prepare"
+  chmod +x "$dir/tasks/agent/prepare"
 }
 
 add_notes_ready() {

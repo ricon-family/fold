@@ -204,7 +204,7 @@ JSON
   git -C "$fixture" add notes
   git -C "$fixture" commit -q -m 'add mapped notes'
 
-  source "$REPO_DIR/.mise/lib/welcome.sh"
+  source "$REPO_DIR/lib/welcome.sh"
   run fold_welcome_recent_note_changes "$fixture" 5
   [ "$status" -eq 0 ]
   [ "$(printf '%s\n' "$output" | wc -l | tr -d ' ')" -eq 5 ]

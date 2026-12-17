@@ -1,4 +1,4 @@
-Prepare	if [ -x .mise/tasks/agent/prepare ]; then printf yes; elif [ -f .mise/tasks/agent/prepare ]; then printf not-exec; else printf missing; fi
+Prepare	if [ -x tasks/agent/prepare ]; then printf yes; elif [ -f tasks/agent/prepare ]; then printf not-exec; else printf missing; fi
 Notes	if [ -f notes/.manifest ]; then printf yes; else printf no; fi
 NotesHooks	if [ ! -f notes/.manifest ]; then printf n/a; else pre=no; checkout=no; [ -f .git/hooks/pre-commit ] && pre=yes; [ -f .git/hooks/post-checkout ] && checkout=yes; printf 'pre:%s checkout:%s' "$pre" "$checkout"; fi
 ModulesConfig	if [ -f .modules/config ]; then printf yes; else printf no; fi

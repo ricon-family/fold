@@ -164,7 +164,7 @@ create_module_clone() {
 
 create_ready_home() {
   local home="$1" fold_pin den_pin
-  mkdir -p "$home/.mise/tasks/agent" "$home/notes" "$home/.modules" "$home/modules"
+  mkdir -p "$home/tasks/agent" "$home/notes" "$home/.modules" "$home/modules"
   git init -q -b main "$home"
 
   cat > "$home/AGENTS.md" <<'MD'
@@ -178,12 +178,12 @@ quiet = true
 "shiv:notes" = "0.8"
 "shiv:modules" = "0.9"
 TOML
-  cat > "$home/.mise/tasks/agent/prepare" <<'SH'
+  cat > "$home/tasks/agent/prepare" <<'SH'
 #!/usr/bin/env bash
 set -euo pipefail
 echo prepare
 SH
-  chmod +x "$home/.mise/tasks/agent/prepare"
+  chmod +x "$home/tasks/agent/prepare"
   printf 'modules/\n' > "$home/.gitignore"
   printf 'fake notes manifest\n' > "$home/notes/.manifest"
 
@@ -229,7 +229,7 @@ TOML
 
 create_public_notes_home() {
   local home="$1"
-  mkdir -p "$home/.mise/tasks/agent" "$home/notes"
+  mkdir -p "$home/tasks/agent" "$home/notes"
   git init -q -b main "$home"
   cat > "$home/AGENTS.md" <<'MD'
 # test-agent home
@@ -238,12 +238,12 @@ MD
 [settings]
 quiet = true
 TOML
-  cat > "$home/.mise/tasks/agent/prepare" <<'SH'
+  cat > "$home/tasks/agent/prepare" <<'SH'
 #!/usr/bin/env bash
 set -euo pipefail
 echo prepare
 SH
-  chmod +x "$home/.mise/tasks/agent/prepare"
+  chmod +x "$home/tasks/agent/prepare"
   printf '# public status\n' > "$home/notes/Status.md"
   git -C "$home" remote add origin "https://github.com/test-agent/home.git"
   git -C "$home" add AGENTS.md mise.toml .mise notes/Status.md

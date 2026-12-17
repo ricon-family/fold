@@ -4,7 +4,7 @@ load test_helper
 
 @test "hosted agent workflow delegates headless execution through sessions" {
   workflow="$REPO_DIR/.github/workflows/agent-run.yml"
-  agent_task="$REPO_DIR/.mise/tasks/agent/_default"
+  agent_task="$REPO_DIR/tasks/agent/_default"
 
   grep -Fq 'mise run ci:env' "$workflow"
   grep -Fq 'mise agent' "$workflow"
@@ -16,7 +16,7 @@ load test_helper
 }
 
 @test "hosted agent stops before launch when identity setup fails" {
-  agent_task="$REPO_DIR/.mise/tasks/agent/_default"
+  agent_task="$REPO_DIR/tasks/agent/_default"
   home="$BATS_TEST_TMPDIR/home"
   bin="$BATS_TEST_TMPDIR/bin"
   agent_log="$BATS_TEST_TMPDIR/agent.log"
@@ -57,7 +57,7 @@ SH
 }
 
 @test "hosted home clone keeps credentials out of the persisted origin" {
-  ci_env="$REPO_DIR/.mise/tasks/ci/env"
+  ci_env="$REPO_DIR/tasks/ci/env"
 
   grep -Fq '"$GH_BIN" repo clone "$home_repo" "$AGENT_HOME"' "$ci_env"
   grep -Fq 'remote set-url origin "$clean_remote"' "$ci_env"
@@ -68,7 +68,7 @@ SH
 
 @test "fold does not provision the sessions-owned Pi runtime" {
   workflow="$REPO_DIR/.github/workflows/agent-run.yml"
-  ci_env="$REPO_DIR/.mise/tasks/ci/env"
+  ci_env="$REPO_DIR/tasks/ci/env"
   direct_pi_backend='github:[[:alnum:]_.-]+/(pi|pi-mono)(@[[:alnum:]_.-]+)?'
 
   # Fold owns hosted bootstrap; sessions owns Pi selection and execution.
