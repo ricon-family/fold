@@ -11,9 +11,9 @@
 #USAGE example "mise run wait --chat ops --as alice --from or --mention alice --state-dir ~/.local/state/fold/wait/ops" header="Wait for either Chat match"
 #USAGE example "mise run wait --session alpha --chat ops --as alice --from or --state-dir ~/.local/state/fold/wait/combined --timeout 120" header="Wait across Chat and Sessions"
 
-use ../../lib/wait/coordinator.nu run-waiters
-use ../../lib/wait/request.nu build-request
-use ../../lib/wait/waiters.nu build-waiters
+use ../lib/wait/coordinator.nu run-waiters
+use ../lib/wait/request.nu build-request
+use ../lib/wait/waiters.nu build-waiters
 
 
 def fail [message: string] {

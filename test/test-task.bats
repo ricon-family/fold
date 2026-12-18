@@ -18,7 +18,7 @@ write_passing_test() {
 }
 
 @test "options-only calls use the configured Fold test directory and run all gates" {
-  run fold_task test --jobs 1 \
+  run fold_task dev:test --jobs 1 \
     --filter '^agent:list preserves line-oriented CI roster$'
 
   [ "$status" -eq 0 ]
@@ -28,7 +28,7 @@ write_passing_test() {
 }
 
 @test "the bats mode uses the default target without running other gates" {
-  run fold_task test bats --jobs 1 \
+  run fold_task dev:test bats --jobs 1 \
     --filter '^agent:list --json emits explicit GitHub logins$'
 
   [ "$status" -eq 0 ]
@@ -38,7 +38,7 @@ write_passing_test() {
 }
 
 @test "the default test target discovers nested wake suites" {
-  run fold_task test bats --jobs 1 \
+  run fold_task dev:test bats --jobs 1 \
     --filter '^agent:desk:wake requires an explicit model before rendering$'
 
   [ "$status" -eq 0 ]
@@ -47,7 +47,7 @@ write_passing_test() {
 }
 
 @test "the codebase mode runs only configured Codebase lints" {
-  run fold_task test codebase
+  run fold_task dev:test codebase
 
   [ "$status" -eq 0 ]
   [[ "$output" == *'== codebase lint =='* ]]
@@ -59,7 +59,7 @@ write_passing_test() {
   local target="$BATS_TEST_TMPDIR/explicit.bats"
   write_passing_test "$target" 'explicit target only'
 
-  run fold_task test bats --jobs 1 "$target"
+  run fold_task dev:test bats --jobs 1 "$target"
 
   [ "$status" -eq 0 ]
   [[ "$output" == *'1..1'* ]]
@@ -67,7 +67,7 @@ write_passing_test() {
 }
 
 @test "relative test targets resolve from the repository root" {
-  run fold_task test bats --jobs 1 test/agent_list.bats \
+  run fold_task dev:test bats --jobs 1 test/agent_list.bats \
     --filter '^agent:list preserves line-oriented CI roster$'
 
   [ "$status" -eq 0 ]
@@ -79,7 +79,7 @@ write_passing_test() {
   local target="$BATS_TEST_TMPDIR/explicit target/passing test.bats"
   write_passing_test "$target" 'whitespace target'
 
-  run fold_task test bats --jobs 2 "$target"
+  run fold_task dev:test bats --jobs 2 "$target"
 
   [ "$status" -eq 0 ]
   [[ "$output" == *'1..1'* ]]
@@ -113,7 +113,7 @@ $test_keyword "$side worker observes $other worker" {
 BATS
   done
 
-  run fold_task test bats "$probe_dir"
+  run fold_task dev:test bats "$probe_dir"
 
   [ "$status" -eq 0 ]
 }
@@ -140,7 +140,7 @@ $test_keyword "second test runs alone" {
 }
 BATS
 
-  run fold_task test bats "$target"
+  run fold_task dev:test bats "$target"
 
   [ "$status" -eq 0 ]
 }

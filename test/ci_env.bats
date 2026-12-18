@@ -78,15 +78,16 @@ SH
   chmod +x "$mock_bin"/*
 
   run env \
-    PATH="$mock_bin:$PATH" \
     AGENT=test-agent \
     AGENT_HOME="$home" \
     GH_TOKEN="$token" \
     GITHUB_ENV="$github_env" \
-    GH="$mock_bin/gh" \
     GIT="$real_git" \
+    GH="$mock_bin/gh" \
     MISE="$mock_bin/mise-internal" \
     SECRETS="$mock_bin/secrets" \
+    SHIMMER="$mock_bin/shimmer" \
+    EMAILS="$mock_bin/emails" \
     MOCK_LOG="$mock_log" \
     REAL_GIT="$real_git" \
     PI_AUTH_JSON= \

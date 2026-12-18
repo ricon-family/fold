@@ -1,3 +1,5 @@
+# codebase:ignore mise-settings -- Remove when Codebase recognizes [settings.task] instead of requiring task_output.
+
 [settings]
 experimental = true
 quiet = true

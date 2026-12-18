@@ -38,4 +38,4 @@ jobs:
           UV_MANAGED_PYTHON: "1"
 
       - name: Run tests
-        run: mise run test
+        run: mise run dev:test

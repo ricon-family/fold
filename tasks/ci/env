@@ -4,10 +4,13 @@ set -euo pipefail
 
 AGENT="${AGENT:?AGENT is required}"
 AGENT_HOME="${AGENT_HOME:?AGENT_HOME is required}"
+
+EMAILS_BIN="${EMAILS:-emails}"
 GH_BIN="${GH:-gh}"
 GIT_BIN="${GIT:-git}"
 MISE_BIN="${MISE:-mise}"
 SECRETS_BIN="${SECRETS:-secrets}"
+SHIMMER_BIN="${SHIMMER:-shimmer}"
 
 log() {
   printf '[ci:env] %s\n' "$*"
@@ -75,7 +78,7 @@ install_home_tools() {
   log "installing home tools"
   (
     cd "$AGENT_HOME"
-    gh auth setup-git
+    "$GH_BIN" auth setup-git
     "$MISE_BIN" trust
     MISE_JOBS=1 "$MISE_BIN" install
   )
@@ -92,7 +95,7 @@ setup_gpg() {
   log "setting up GPG"
   (
     cd "$AGENT_HOME"
-    shimmer gpg:setup "$AGENT"
+    "$SHIMMER_BIN" gpg:setup "$AGENT"
   )
 }
 
@@ -101,7 +104,7 @@ setup_email() {
   (
     cd "$AGENT_HOME"
     "$SECRETS_BIN" get "$AGENT/email-password" |
-      emails account:setup "$AGENT" \
+      "$EMAILS_BIN" account:setup "$AGENT" \
         --address "$AGENT@ricon.family" \
         --display-name "$AGENT" \
         --imap-host mail.ricon.family \
@@ -118,7 +121,7 @@ prepare_home_repo() {
   log "preparing home repo"
   (
     cd "$AGENT_HOME"
-    gh auth setup-git
+    "$GH_BIN" auth setup-git
     if "$MISE_BIN" tasks info agent:prepare >/dev/null 2>&1; then
       MISE_JOBS=1 "$MISE_BIN" run agent:prepare
     else

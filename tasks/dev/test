@@ -2,11 +2,11 @@
 #MISE description="Run Fold tests, lint, and welcome smoke"
 #MISE dir="{{config_root}}"
 #USAGE arg "[args]" var=#true default="" help="Optional mode (bats or codebase), or BATS files, directories, and arguments"
-#USAGE example "mise run test" header="Run all tests and gates"
-#USAGE example "mise run test bats test/github_repo_invitations.bats" header="Run one BATS file without other gates"
-#USAGE example "mise run test codebase" header="Run only Codebase lint"
-#USAGE example "mise run test --filter accept" header="Filter BATS tests, then run the other gates"
-#USAGE example "mise run test bats --jobs 1" header="Run BATS serially for debugging"
+#USAGE example "mise run dev:test" header="Run all tests and gates"
+#USAGE example "mise run dev:test bats test/github_repo_invitations.bats" header="Run one BATS file without other gates"
+#USAGE example "mise run dev:test codebase" header="Run only Codebase lint"
+#USAGE example "mise run dev:test --filter accept" header="Filter BATS tests, then run the other gates"
+#USAGE example "mise run dev:test bats --jobs 1" header="Run BATS serially for debugging"
 set -euo pipefail
 
 export BATS_DEFAULT_TEST_TARGET="$MISE_CONFIG_ROOT/test"

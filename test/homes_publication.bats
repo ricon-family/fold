@@ -291,6 +291,12 @@ case "${1:-}" in
   trust|install|welcome)
     exit 0
     ;;
+  -C)
+    if [[ "${*:3}" == "tasks ls --no-global --json" ]]; then
+      echo '[]'
+      exit 0
+    fi
+    ;;
   run)
     if [ "${2:-}" = "agent:prepare" ]; then
       exit 0
