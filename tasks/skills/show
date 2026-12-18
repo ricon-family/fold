@@ -1,24 +1,24 @@
 #!/usr/bin/env bash
 #MISE description="Show a fold skill entrypoint note"
 #USAGE arg "<skill>" help="Skill slug, title, or path" required=#true
-#USAGE flag "--json" default=#false help="Output metadata and body as JSON"
+#USAGE flag "--json" default=#false help="Output frontmatter and body as JSON"
 set -euo pipefail
 
 FOLD_DIR="${MISE_CONFIG_ROOT:?MISE_CONFIG_ROOT not set}"
 
-skill_json=$(NOTES_CALLER_PWD="$FOLD_DIR" notes show "$usage_skill" --json)
+skill_json=$(NOTES_CALLER_PWD="$FOLD_DIR" notes read "$usage_skill" --json)
 
 skill_path=$(python3 -c '
 import json
 import sys
 
 data = json.load(sys.stdin)
-metadata = data.get("metadata", {})
-tags = metadata.get("tags", [])
+frontmatter = data["frontmatter"]
+tags = frontmatter.get("tags", [])
 if not isinstance(tags, list):
     tags = []
 if "skill" not in tags:
-    title = data.get("title") or data.get("path") or "<unknown>"
+    title = frontmatter.get("title") or data["path"]
     print(f"Error: not a skill-tagged note: {title}", file=sys.stderr)
     sys.exit(2)
 print(data["path"])

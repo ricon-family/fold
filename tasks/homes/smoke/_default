@@ -65,7 +65,7 @@ fi
 if [ -f "$HOME_PATH/notes/.manifest" ]; then
   printf '\n== notes ==\n'
   if command -v "$NOTES_BIN" >/dev/null 2>&1; then
-    (cd "$HOME_PATH" && "$NOTES_BIN" status && "$NOTES_BIN" changes --summary)
+    (cd "$HOME_PATH" && "$NOTES_BIN" repo status && "$NOTES_BIN" changes --summary)
   else
     echo "ERROR: notes/.manifest exists but notes tool is unavailable" >&2
     exit 1

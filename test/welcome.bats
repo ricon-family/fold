@@ -60,7 +60,7 @@ teardown() {
   [ "$(git -C "$MODULE_DIR" rev-parse refs/remotes/origin/main)" = "$recorded_origin" ]
   [ ! -e "$MODULE_DIR/.git/hooks/pre-commit" ]
   [[ "$output" == *"at recorded origin/main"* ]]
-  [[ "$output" == *"missing → notes install-hooks"* ]]
+  [[ "$output" == *"missing → notes hooks install --yes"* ]]
 }
 
 @test "local welcome invokes no Notes chat or GitHub capability" {
@@ -78,7 +78,7 @@ teardown() {
   [ ! -s "$CAPABILITY_LOG" ]
   [[ "$output" == *"Recent Fold note changes"* ]]
   [[ "$output" == *"Authoritative notes state"* ]]
-  [[ "$output" == *"notes status"* ]]
+  [[ "$output" == *"notes repo status"* ]]
 }
 
 @test "resident welcome uses explicit bounded Fold chat and verified KKL GitHub attention" {

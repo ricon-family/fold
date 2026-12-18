@@ -36,7 +36,7 @@ notes_repo_status() {
   fi
 
   if [ -z "$git_common_dir" ] || [ ! -d "$git_common_dir/git-crypt" ]; then
-    enc_status="⚠ key metadata missing → notes status"
+    enc_status="⚠ key metadata missing → notes repo status"
   else
     enc_status="✓ key metadata present"
   fi
@@ -50,9 +50,9 @@ notes_repo_status() {
   if [ -z "$first_name" ]; then
     notes_status="manifest empty"
   elif [ ! -f "$repo_dir/notes/$first_name" ]; then
-    notes_status="⚠ obfuscated or locked → notes status"
+    notes_status="⚠ obfuscated or locked → notes repo status"
   else
-    notes_status="✓ readable; edits checked by: notes status"
+    notes_status="✓ readable; edits checked by: notes repo status"
     enc_status="✓ unlocked"
   fi
 }
@@ -99,7 +99,7 @@ fi
 section "🧰 Fold commands"
 (
   printf 'Need\tCommand\n'
-  printf 'Authoritative notes state\tnotes status\n'
+  printf 'Authoritative notes state\tnotes repo status\n'
   if [ -n "$resident_name" ]; then
     printf 'Bounded Fold chat\tchat read fold --as %s --peek --all --last 5\n' "$resident_name"
   fi
@@ -135,7 +135,7 @@ if [ -d "$FOLD_DIR/modules" ]; then
     elif [ -f "$mod_path/.git/hooks/pre-commit" ]; then
       hook_status="✓ installed"
     else
-      hook_status="⚠ missing → notes install-hooks"
+      hook_status="⚠ missing → notes hooks install --yes"
     fi
 
     module_rows+="${name},${pin_status},${hook_status}"$'\n'

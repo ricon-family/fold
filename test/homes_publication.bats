@@ -263,15 +263,13 @@ write_mock_notes_with_pending_changes() {
   cat > "$path" <<'SH'
 #!/usr/bin/env bash
 set -euo pipefail
-case "${1:-}" in
-  stage|obfuscate)
+case "$*" in
+  "stage --all"|"names obfuscate")
     exit 0
     ;;
-  changes)
-    if [ "${2:-}" = "--summary" ]; then
-      printf '  modified:  status.md\n\n1 change(s): 1 modified, 0 new, 0 deleted, 0 stale-readable\n'
-      exit 0
-    fi
+  "changes --summary")
+    printf '  modified:  status.md\n\n1 change(s): 1 modified, 0 new, 0 deleted, 0 stale-readable\n'
+    exit 0
     ;;
 esac
 echo "unexpected notes command: $*" >&2

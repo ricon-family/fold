@@ -41,8 +41,8 @@ check_notes_repo() {
     return 0
   fi
 
-  if ! status=$(cd "$dir" && "$NOTES_BIN" status --json 2>/dev/null); then
-    row "$label notes" "$failure_status" "notes status failed"
+  if ! status=$(cd "$dir" && "$NOTES_BIN" repo status --json 2>/dev/null); then
+    row "$label notes" "$failure_status" "notes repo status failed"
     return 0
   fi
 

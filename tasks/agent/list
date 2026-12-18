@@ -34,7 +34,7 @@ def run_json(command: list[str]) -> Any:
 
 
 def parse_note(path: str) -> dict[str, Any]:
-    parsed = run_json(["notes", "parse", path])
+    parsed = run_json(["notes", "read", path, "--json"])
     frontmatter = parsed.get("frontmatter")
     if not isinstance(frontmatter, dict):
         return {}

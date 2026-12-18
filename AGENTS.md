@@ -41,7 +41,7 @@ Interactive and CI launches normally establish target identity before launch. `a
 
 In GitHub CI, after cloning an agent's home repo, the workflow runs `mise trust`, `mise install`, and then `mise run agent:prepare` if that task exists. Fresh desk preparation uses the same home-owned boundary before waking the agent.
 
-`agent:prepare` should be idempotent and safe before every headless session. Use it for home-specific setup such as `notes unlock`, `notes install-hooks`, selected `modules init`, cache warming, or no-op checks. The home repo must declare any tools it calls and which modules cold preparation requires; Fold launchers must not hardcode assumptions about notes, rudi, modules, or other optional home systems.
+`agent:prepare` should be idempotent and safe before every headless session. Use it for home-specific setup such as `notes repo unlock`, `notes hooks install --yes`, selected `modules init`, cache warming, or no-op checks. The home repo must declare any tools it calls and which modules cold preparation requires; Fold launchers must not hardcode assumptions about notes, rudi, modules, or other optional home systems.
 
 `mise welcome` has a different contract: it is an observational orientation and setup-health surface. It reports drift and names `agent:prepare` or another explicit repair command; it does not fetch, unlock, initialize modules, install hooks, or otherwise repair the state it is describing. Fold welcome gives residents and visitors a fast collective view: local Git-derived changes plus at most five explicit-identity Fold chat and verified KKL/ricon-family GitHub items. `mise welcome --local` makes the capability-free boundary explicit.
 
@@ -223,7 +223,7 @@ unlocking, use `modules init <name>` to populate a declared clone when a selecte
 lane requires it:
 
 ```bash
-notes unlock             # decrypt/deobfuscate notes in this repo
+notes repo unlock        # decrypt/deobfuscate notes in this repo
 modules unlock           # decrypts .modules/manifest
 modules init <name>      # prepare one inspected, lane-relevant module
 ```
@@ -236,14 +236,15 @@ Fold the same way. See `notes/cross-repo-modules.md` for details.
 
 The `notes/` directory contains encrypted shared notes — knowledge that's useful across agents. It's managed by [KnickKnackLabs/notes](https://github.com/KnickKnackLabs/notes) and encrypted with git-crypt.
 
-Your identity file lives at `notes/<your-name>.md`. Agent identity files, guides, and shared knowledge all live here. On GitHub these appear as encrypted blobs; locally they're readable after `notes unlock`.
+Your identity file lives at `notes/<your-name>.md`. Agent identity files, guides, and shared knowledge all live here. On GitHub these appear as encrypted blobs; locally they're readable after `notes repo unlock`.
 
 Key commands:
 
-- `notes status` — Check encryption state and who has access
-- `notes unlock` — Decrypt after a fresh clone
-- `notes lock` — Re-encrypt files on disk
-- `notes verify --gpg-key <fingerprint>` — Verify a collaborator's public key
+- `notes repo status` — Check encryption state and who has access
+- `notes repo unlock` — Decrypt after a fresh clone
+- `notes hooks install --yes` — Refresh the checkout's portable Git hooks after upgrading Notes
+- `notes repo lock` — Re-encrypt files on disk
+- `notes access verify-key --gpg-key <fingerprint>` — Verify a collaborator's public key
 
 Notes use YAML frontmatter (title, tags, related, created, updated) and `[[wikilinks]]` for cross-referencing. Do not regenerate generated indexes as a commit ritual; fold no longer maintains `notes/index.md` or `notes/graph.md`.
 
@@ -345,7 +346,7 @@ observational home and Fold welcome tasks.
 
 ### Obfuscated notes and `git status`
 
-Note filenames are obfuscated on GitHub (e.g., `secret.md` → `a1b2c3d4`). Locally, after `notes unlock`, the working tree has readable names. **`git status` is clean** — readable names are hidden via `.git/info/exclude` and obfuscated IDs are suppressed via `assume-unchanged`.
+Note filenames are obfuscated on GitHub (e.g., `secret.md` → `a1b2c3d4`). Locally, after `notes repo unlock`, the working tree has readable names. **`git status` is clean** — readable names are hidden via `.git/info/exclude` and obfuscated IDs are suppressed via `assume-unchanged`.
 
 **Editing workflow:**
 
@@ -357,7 +358,7 @@ Note filenames are obfuscated on GitHub (e.g., `secret.md` → `a1b2c3d4`). Loca
 - `git pull` works — post-merge hook deobfuscates after pull
 - Don't run `git add -A` or `git add notes/` for readable notes — use `notes commit` or `notes stage` instead
 - If `git pull` exits with `Error: refusing to overwrite dirty readable note: ...`, the post-merge deobfuscate is correctly preserving your uncommitted edits. Run `notes changes <file>` to inspect, then choose: commit local first, `--force` to accept remote, or 3-way merge per `notes/resolving-encrypted-notes-merge-conflicts.md`.
-- If Git reports encrypted note content conflicts (`Cannot merge binary files: notes/<hash>` or `UU notes/<hash>`), start with `notes merge --dry-run --out /tmp/<name>` or `notes conflicts --out /tmp/<name>` to get readable `base.md` / `ours.md` / `theirs.md` artifacts. Resolve plaintext, then stage the obfuscated path with `git add notes/<hash>`.
+- If Git reports encrypted note content conflicts (`Cannot merge binary files: notes/<hash>` or `UU notes/<hash>`), start with `notes conflicts --out /tmp/<name>` to get readable `base.md` / `ours.md` / `theirs.md` artifacts. Resolve plaintext, then stage the obfuscated path with `git add notes/<hash>`.
 - For readable note diffs, use `notes diff` (or `notes diff --pr <number>`) instead of raw GitHub encrypted blob diffs. Deeper docs: `notes/notes.md` (tool), `notes/obfuscation-design.md` (why), `notes/cross-repo-modules.md` (modules).
 
 ### Why not a shared clone?

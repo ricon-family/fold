@@ -9,7 +9,7 @@ setup() {
   cat > "$MOCK_NOTES" <<'SH'
 #!/usr/bin/env bash
 set -euo pipefail
-if [ "${1:-}" = "status" ] && [ "${2:-}" = "--json" ]; then
+if [ "$*" = "repo status --json" ]; then
   case "$PWD" in
     *locked*) printf '{"encryption":{"status":"locked"},"obfuscation":{"status":"unknown"}}\n' ;;
     *)

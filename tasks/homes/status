@@ -276,7 +276,7 @@ check_notes() {
       ;;
     locked)
       notes_managed=true
-      record_fail "Notes manifest" "locked git-crypt blob" "cd $HOME_PATH && notes unlock"
+      record_fail "Notes manifest" "locked git-crypt blob" "cd $HOME_PATH && notes repo unlock"
       ;;
     *)
       notes_managed=true

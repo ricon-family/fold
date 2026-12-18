@@ -28,7 +28,7 @@ stage_bootstrap_surfaces() {
       echo "ERROR: notes/.manifest exists but notes tool is unavailable" >&2
       exit 1
     fi
-    (cd "$HOME_PATH" && "$NOTES_BIN" stage && "$NOTES_BIN" obfuscate)
+    (cd "$HOME_PATH" && "$NOTES_BIN" stage --all && "$NOTES_BIN" names obfuscate)
     if ! notes_changes=$(cd "$HOME_PATH" && "$NOTES_BIN" changes --summary 2>&1); then
       echo "ERROR: could not inspect notes workflow state after staging" >&2
       printf '%s\n' "$notes_changes" >&2

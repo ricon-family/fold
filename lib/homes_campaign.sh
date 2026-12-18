@@ -119,11 +119,11 @@ campaign_notes_state() {
   fi
 
   if timeout_bin=$(campaign_timeout_command); then
-    if ! status=$(cd "$dir" && "$timeout_bin" 45 "$CAMPAIGN_NOTES_BIN" status --json 2>/dev/null); then
+    if ! status=$(cd "$dir" && "$timeout_bin" 45 "$CAMPAIGN_NOTES_BIN" repo status --json 2>/dev/null); then
       printf 'status-failed'
       return 0
     fi
-  elif ! status=$(cd "$dir" && "$CAMPAIGN_NOTES_BIN" status --json 2>/dev/null); then
+  elif ! status=$(cd "$dir" && "$CAMPAIGN_NOTES_BIN" repo status --json 2>/dev/null); then
     printf 'status-failed'
     return 0
   fi

@@ -57,10 +57,10 @@ if [ -f notes/.manifest ]; then
   ensure_git_crypt
 
   log "notes: unlocking"
-  notes unlock
+  notes repo unlock
 
   log "notes: installing hooks"
-  notes install-hooks --yes
+  notes hooks install --yes
 else
   log "notes: no notes/.manifest; skipping"
 fi
