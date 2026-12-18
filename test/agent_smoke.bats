@@ -81,6 +81,17 @@ add_module_clone() {
   add_notes_ready "$dir"
 }
 
+@test "agent:smoke recognizes an executable prepare task under .mise/tasks" {
+  home="$TEST_TMPDIR/home"
+  make_git_repo "$home"
+  add_prepare_task "$home/.mise"
+
+  run fold_task agent:smoke --home "$home"
+
+  [ "$status" -eq 0 ]
+  [[ "$output" == *$'agent:prepare\tOK\tpresent'* ]]
+}
+
 @test "agent:smoke passes for a prepared home with required modules" {
   home="$TEST_TMPDIR/home"
   make_git_repo "$home"

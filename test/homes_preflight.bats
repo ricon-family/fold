@@ -44,7 +44,7 @@ SH
 
 create_clean_home() {
   local home="$1"
-  mkdir -p "$home/tasks/agent" "$home/notes" "$home/.modules" "$home/modules"
+  mkdir -p "$home/.mise/tasks/agent" "$home/notes" "$home/.modules" "$home/modules"
   git init -q -b main "$home"
 
   cat > "$home/AGENTS.md" <<'MD'
@@ -58,12 +58,12 @@ quiet = true
 "shiv:notes" = "0.8"
 "shiv:modules" = "0.9"
 TOML
-  cat > "$home/tasks/agent/prepare" <<'SH'
+  cat > "$home/.mise/tasks/agent/prepare" <<'SH'
 #!/usr/bin/env bash
 set -euo pipefail
 echo prepare
 SH
-  chmod +x "$home/tasks/agent/prepare"
+  chmod +x "$home/.mise/tasks/agent/prepare"
   printf 'fake notes manifest\n' > "$home/notes/.manifest"
   printf 'fake modules manifest\n' > "$home/.modules/manifest"
 
@@ -101,6 +101,7 @@ SH
   [[ "$output" == *"ok     worktree"*"clean"* ]]
   [[ "$output" == *"ok     secret:git/signing-fingerprint"*"present"* ]]
   [[ "$output" == *"ok     gpg secret key"*"present for stored fingerprint"* ]]
+  [[ "$output" == *"ok     bootstrap:prepare"* ]]
   [[ "$output" == *"overall: pass"* ]]
 }
 

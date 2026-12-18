@@ -4,8 +4,11 @@
 #USAGE example "mise run agent:smoke -- --home ~/agents/c0da/home" header="Check one prepared home"
 set -euo pipefail
 
+ROOT="${MISE_CONFIG_ROOT:?MISE_CONFIG_ROOT not set}"
+# shellcheck disable=SC1091 # repo-local shared helpers
+source "$ROOT/lib/homes.sh"
+
 HOME_DIR="${usage_home:?home required}"
-NOTES_BIN="${NOTES:-notes}"
 JQ_BIN="${JQ:-jq}"
 
 failures=0
@@ -142,7 +145,7 @@ else
   row "home git" FAIL "not a git repo"
 fi
 
-if [ -x "$HOME_DIR/tasks/agent/prepare" ]; then
+if homes_has_prepare_script "$HOME_DIR"; then
   row "agent:prepare" OK "present"
 else
   row "agent:prepare" FAIL "missing or not executable"

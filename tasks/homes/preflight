@@ -229,7 +229,13 @@ check_gpg_key "$fingerprint"
 
 check_file "AGENTS.md" "bootstrap:AGENTS" "run homes:render"
 check_file "mise.toml" "bootstrap:mise" "run homes:render"
-check_file "tasks/agent/prepare" "bootstrap:prepare" "run homes:render or add agent:prepare"
+
+if homes_has_prepare_script "$HOME_PATH"; then
+  record ok "bootstrap:prepare" "agent:prepare present"
+else
+  record warn "bootstrap:prepare" "missing or not executable; run homes:render or add agent:prepare"
+fi
+
 check_tool_pin "shiv:notes"
 check_tool_pin "shiv:modules"
 

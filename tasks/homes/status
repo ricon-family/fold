@@ -247,10 +247,10 @@ check_home() {
 
   check_mise_trust "mise trust" "$HOME_PATH"
 
-  if [ -x "$HOME_PATH/tasks/agent/prepare" ]; then
+  if homes_has_prepare_script "$HOME_PATH"; then
     record_row "agent:prepare" ok "present"
   else
-    record_row "agent:prepare" warn "missing"
+    record_row "agent:prepare" warn "missing or not executable"
   fi
 }
 

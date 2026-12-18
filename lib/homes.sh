@@ -149,6 +149,13 @@ homes_has_mise_config() {
   [ -f "$dir/mise.toml" ] || [ -f "$dir/.mise.toml" ]
 }
 
+homes_has_prepare_script() {
+  local home_path="$1"
+
+  [ -x "$home_path/tasks/agent/prepare" ] ||
+    [ -x "$home_path/.mise/tasks/agent/prepare" ]
+}
+
 homes_task_source() {
   local home_path task="$2"
   home_path=$(realpath "$1") || return 1

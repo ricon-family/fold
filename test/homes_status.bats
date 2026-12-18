@@ -193,7 +193,7 @@ SH
   printf 'den\thttps://github.com/ricon-family/den.git\t%s\tmain\n' "$den_pin" >> "$home/.modules/manifest"
 
   git -C "$home" remote add origin "https://github.com/test-agent/home.git"
-  git -C "$home" add AGENTS.md mise.toml .mise notes/.manifest .modules/manifest .gitignore
+  git -C "$home" add AGENTS.md mise.toml tasks notes/.manifest .modules/manifest .gitignore
   git -C "$home" \
     -c user.name="fixture" \
     -c user.email="fixture@example.test" \
@@ -229,7 +229,7 @@ TOML
 
 create_public_notes_home() {
   local home="$1"
-  mkdir -p "$home/tasks/agent" "$home/notes"
+  mkdir -p "$home/.mise/tasks/agent" "$home/notes"
   git init -q -b main "$home"
   cat > "$home/AGENTS.md" <<'MD'
 # test-agent home
@@ -238,12 +238,12 @@ MD
 [settings]
 quiet = true
 TOML
-  cat > "$home/tasks/agent/prepare" <<'SH'
+  cat > "$home/.mise/tasks/agent/prepare" <<'SH'
 #!/usr/bin/env bash
 set -euo pipefail
 echo prepare
 SH
-  chmod +x "$home/tasks/agent/prepare"
+  chmod +x "$home/.mise/tasks/agent/prepare"
   printf '# public status\n' > "$home/notes/Status.md"
   git -C "$home" remote add origin "https://github.com/test-agent/home.git"
   git -C "$home" add AGENTS.md mise.toml .mise notes/Status.md
@@ -342,6 +342,7 @@ SH
   [ "$status" -eq 0 ]
   assert_json_output
   [[ "$output" == *'"ready":true'* ]]
+  [[ "$output" == *'"name":"agent:prepare","status":"ok"'* ]]
   [[ "$output" == *'"name":"Notes manifest","status":"warn","detail":"missing notes/.manifest"'* ]]
   [[ "$output" != *'"name":"Tracked readable notes","status":"fail"'* ]]
   [[ "$output" != *"notes stage"* ]]
@@ -360,6 +361,7 @@ SH
   [[ "$output" == *'"ready":true'* ]]
   [[ "$output" == *'"name":"Auth: Secrets"'* ]]
   [[ "$output" == *'"name":"Auth: Signing"'* ]]
+  [[ "$output" == *'"name":"agent:prepare","status":"ok"'* ]]
   [[ "$output" == *'"name":"Modules"'* ]]
   [[ "$output" != *"Homes status:"* ]]
   [[ "$output" != *"# Auth"* ]]
