@@ -6,7 +6,7 @@
 # Agent identities are in fold/agents/.
 # Job definitions live in each work repo's .jobs/ directory.
 
-workflows:
+workflows: []
   # Paused Oct. 10, 2026 at Or's direction during Melissa's hiring push.
   # Restore only on fresh direction when appointments need filling.
   # - name: ghl-referral
@@ -16,13 +16,6 @@ workflows:
   #     - "0 14,16,18,20,22 * * 1-5"
   #     - "0 14,18,22 * * 0,6"
   #   message: "Use `gh repo clone` to clone ricon-family/grow-heal-love to your workspace and read .jobs/referral-check.txt for instructions."
-
-  - name: rho-repo-audit
-    agent: rho
-    model: openai-codex/gpt-5.5
-    schedule:
-      - "0 16 * * 1"  # Monday 11am EST weekly
-    message: "Read .jobs/repo-audit.txt in fold and execute those instructions."
 
 mention_wakes:
   enabled: true
